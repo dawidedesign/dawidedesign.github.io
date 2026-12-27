@@ -1,0 +1,60 @@
+/* libretto sfogliabile (js/book.js) + passaggio libretto / foto */
+.pr-book{display:none;position:relative;aspect-ratio:900/640;max-height:64rem;max-width:90rem;background:#f1f1f1}
+.with-book .pr-book{display:block}
+.pr-gal{position:relative}
+.pr-gal .arr.prev{left:.3rem}
+.pr-gal .arr.next{left:calc(min(100%,90rem) - 4.6rem)}
+.pr-go{display:none}
+@media (min-width:768px){
+  /* le due schermate scorrono in verticale dentro la colonna delle immagini */
+  .with-book .pr-media{height:69rem;clip-path:inset(0 0 0 0)}
+  .with-book .pr-book,.with-book .pr-gal{transition:transform .8s var(--ease),visibility 0s}
+  .with-book .pr-gal{position:absolute;top:0;left:calc(var(--gutter)/2);right:calc(var(--gutter)/2);transform:translateY(69rem);visibility:hidden;transition-delay:0s,.8s}
+  .with-book.photos .pr-gal{transform:none;visibility:visible;transition-delay:0s}
+  .with-book.photos .pr-book{transform:translateY(-69rem);visibility:hidden;transition-delay:0s,.8s}
+  .with-book.still .pr-book,.with-book.still .pr-gal{transition:none}
+  /* stessa freccia della home (.down), con la scritta sopra e un movimento piu' leggero */
+  .with-book .pr-go{display:flex;bottom:2.6rem;gap:1rem;transition:color .2s;animation:go-a 1s}
+  .with-book.photos .pr-go{animation-name:go-b}
+  .pr-go span{line-height:1}
+  .pr-go:hover{color:var(--o)}
+  .pr-go svg{animation:bob-soft 2.4s ease-in-out infinite}
+  .photos .pr-go svg{rotate:180deg}
+  /* contatore e barra dentro il riquadro grigio */
+  .book:not(.full) canvas{inset:0 0 5rem;height:calc(100% - 5rem)}
+  .book:not(.full) .arr{top:calc(50% - 2.5rem)}
+  .book:not(.full) .book-bar{top:auto;bottom:.6rem;left:2.4rem;right:2.4rem;height:5rem}
+}
+@keyframes bob-soft{50%{transform:translateY(.3rem)}}
+/* la scritta sparisce mentre le immagini scorrono */
+@keyframes go-a{0%,65%{opacity:0}}
+@keyframes go-b{0%,65%{opacity:0}}
+.book{position:absolute;inset:0}
+.book canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.book canvas.grab{cursor:grabbing!important}
+.book .arr{top:50%;transition:opacity .25s}
+.book .arr.prev{left:1.2rem}
+.book .arr.next{left:auto;right:1.2rem}
+.book .arr.off{opacity:0;pointer-events:none}
+.book-bar{position:absolute;left:0;right:0;top:100%;height:6rem;display:flex;align-items:center;gap:2.4rem;font-size:2.4rem;line-height:1;color:var(--o)}
+.book-n{min-width:11rem;white-space:nowrap}
+.book-full{white-space:nowrap;transition:color .2s}
+.book-full:hover{color:#000}
+.book-bar input{flex:1;min-width:0;height:3rem;margin:0;appearance:none;-webkit-appearance:none;background:linear-gradient(var(--o),var(--o)) 0 50%/calc(var(--p,0)*100%) 2px no-repeat,linear-gradient(#d2d2d2,#d2d2d2) 0 50%/100% 2px no-repeat;cursor:pointer}
+.book-bar input::-webkit-slider-thumb{-webkit-appearance:none;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--o)}
+.book-bar input::-moz-range-thumb{width:1.4rem;height:1.4rem;border:0;border-radius:50%;background:var(--o)}
+/* schermo intero */
+.book.full{position:fixed;inset:0;z-index:60;background:#f1f1f1}
+.book.full canvas{inset:0 0 7rem;height:calc(100% - 7rem)}
+.book.full .book-bar{top:auto;bottom:0;height:8rem;left:var(--margin);right:var(--margin)}
+.book.full .arr{top:calc(50% - 3.5rem)}
+.book.full .arr.prev{left:var(--margin)}
+.book.full .arr.next{right:var(--margin)}
+/* telefono: libretto, poi le foto sotto scorrendo la pagina */
+@media (max-width:767.98px){
+  .pr-book{aspect-ratio:1/1.22;max-height:none;max-width:none;margin-bottom:10rem}
+  .book-bar{height:9rem;font-size:2.8rem}
+  .book .arr{display:none}
+  .book.full .book-bar{height:11rem}
+  .book.full canvas{inset:0 0 10rem;height:calc(100% - 10rem)}
+}

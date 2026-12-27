@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DawiDe Design — Davide Sebastianelli</title>
+<meta name="description" content="Portfolio of Davide Sebastianelli, design student at UNIRSM, from Pesaro (Italy).">
+<link rel="stylesheet" href="css/bootstrap-grid.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/book.css">
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="loading"><div class="container-fluid"><p class="array title" id="loading-n">0%</p></div></div>
+
+<!-- HEADER (sempre visibile) -->
+<header id="header">
+  <div class="container-fluid">
+    <a href="#home" class="logo array">DawiDe Design</a>
+    <nav>
+      <a href="#projects" data-nav="projects">PROJECTS</a>
+      <a href="#about" data-nav="about">ABOUT</a>
+      <a href="#contact" data-nav="contact">CONTACT</a>
+    </nav>
+  </div>
+</header>
+
+<!-- COORDINATE + ORA -->
+<div id="bar" class="array">
+  <div class="container-fluid"><a href="#map" class="coords">43.91°N 12.91°E</a><span class="clock js-clock">--:--:-- CET</span></div>
+</div>
+
+<main>
+  <!-- HOME 1 -->
+  <section class="sec" id="home" data-theme="soft">
+    <img class="face" src="links/home/davide.png" alt="">
+    <div class="container-fluid">
+      <div class="row top">
+        <div class="col-md-4"><h1 class="array title">DawiDe Design</h1></div>
+        <div class="col-md-6"><p class="txt intro" id="intro">hi, I’m Davide Sebastianelli, from Pesaro (Italy).
+I’m studying design at UNIRSM, but let me describe myself with famous design objects:</p></div>
+      </div>
+    </div>
+    <a class="down" href="#objects" aria-label="next"><svg viewBox="0 0 16 62"><path d="M8 0v60M1 53l7 7 7-7"/></svg></a>
+  </section>
+
+  <!-- HOME 2: OGGETTI -->
+  <section class="sec" id="objects" data-theme="soft">
+    <div class="container-fluid">
+      <div class="row top">
+        <div class="col-md-4"><p class="array title">DawiDe Design</p></div>
+        <div class="col-md-8">
+          <div class="row">
+            <figure class="col-6 obj"><p class="txt"><span>.01</span>elegant</p><img src="links/home/elegant.jpg" alt="Barcelona Chair"><figcaption>Barcelona Chair — Mies van der Rohe &amp; Lilly Reich, 1929</figcaption></figure>
+            <figure class="col-6 obj"><p class="txt"><span>.02</span>colorful</p><img src="links/home/colorful.jpg" alt="Panton Chair"><figcaption>Panton Chair — Verner Panton, 1960</figcaption></figure>
+            <figure class="col-6 obj"><p class="txt"><span>.03</span>made in Italy</p><img src="links/home/italy.jpg" alt="Arco lamp"><figcaption>Arco — Achille &amp; Pier Giacomo Castiglioni, 1962</figcaption></figure>
+            <figure class="col-6 obj"><p class="txt"><span>.04</span>playful</p><img src="links/home/playful.jpg" alt="Kettle 9093"><figcaption>Kettle 9093 — Michael Graves, 1985</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a class="down" href="#more" aria-label="next"><svg viewBox="0 0 16 62"><path d="M8 0v60M1 53l7 7 7-7"/></svg></a>
+  </section>
+
+  <!-- CTA 1 -->
+  <section class="sec" id="more" data-theme="cta">
+    <div class="container-fluid">
+      <div class="row top">
+        <div class="col-md-4"><p class="array title">DawiDe Design</p></div>
+        <div class="col-md-4">
+          <p class="txt">learn more about me</p>
+          <hr>
+          <div class="cta-nav"><a href="#projects">PROJECTS</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></div>
+        </div>
+      </div>
+    </div>
+    <a class="down" href="#projects"><span class="txt">scroll down to see my projects</span><svg viewBox="0 0 16 62"><path d="M8 0v60M1 53l7 7 7-7"/></svg></a>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="sec" id="projects" data-theme="projects">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-4">
+          <h2 class="array title top">Projects</h2>
+          <ul class="list" id="list"></ul>
+        </div>
+        <div class="col-md-8">
+          <div class="strip" id="covers"><div class="track"></div></div>
+          <!-- solo telefono e finestre strette: nome del progetto + numeri -->
+          <a class="cur" id="cur" href="#projects"><span></span><b></b><i>→</i></a>
+          <div class="nums" id="nums"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA 2 -->
+  <section class="sec" id="end" data-theme="end">
+    <div class="container-fluid">
+      <div class="row top">
+        <div class="col-md-4"><p class="array title">DawiDe Design</p></div>
+        <div class="col-md-5">
+          <div class="cta-end"><p class="txt">these projects already exist, when do<br>we create yours?</p>
+          <hr>
+          <p class="txt cta-links">
+            <a href="#contact">email ←</a>
+            <a href="https://www.instagram.com/dawidedesign/" target="_blank" rel="noopener">insta ←</a>
+            <a href="https://www.linkedin.com/in/davide-sebastianelli-0784513b6" target="_blank" rel="noopener">linkedin ←</a>
+          </p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer id="footer" data-theme="foot">
+  <p class="big array" aria-hidden="true">DawiDe Design<br>©2026</p>
+  <div class="container-fluid">
+    <div class="foot-bar array"><a href="#map" class="coords">43.91°N 12.91°E</a><span class="clock js-clock">--:--:-- CET</span></div>
+    <div class="row txt">
+      <div class="col-md-4"><p>learning, creating, developing</p></div>
+      <div class="col-md-4"><p><a href="mailto:davidesebastianelli14@gmail.com">davidesebastianelli14@gmail.com</a><br><a href="https://www.instagram.com/dawidedesign/" target="_blank" rel="noopener">@dawidedesign</a></p></div>
+      <div class="col-md-4"><p class="foot-links"><a href="#cookies">cookies policy</a> <a href="#privacy">privacy policy</a></p></div>
+    </div>
+  </div>
+</footer>
+
+<!-- PROGETTO APERTO -->
+<div class="page" id="p-project" role="dialog" aria-label="Project" inert>
+  <div class="container-fluid">
+    <a href="#/" class="x" aria-label="close"></a>
+    <div class="row pr">
+      <div class="col-md-1 pr-side"><p class="txt o" id="pr-n"></p><div id="pr-mini"></div></div>
+      <div class="col-md-11 pr-main">
+        <h2 id="pr-title"></h2>
+        <div class="row">
+          <div class="pr-text"><p class="body" id="pr-desc"></p><a class="array" id="pr-next">next project →</a></div>
+          <div class="pr-media">
+            <!-- solo per i progetti con un libretto: sta sopra alle foto -->
+            <div class="pr-book" id="pr-book"></div>
+            <div class="pr-gal" id="pr-gal">
+            <div class="box" id="box"></div>
+            <button class="arr prev" aria-label="previous"><svg viewBox="0 0 43 37"><path d="M43 18.5H4M20 2L3.5 18.5 20 35"/></svg></button>
+            <button class="arr next" aria-label="next"><svg viewBox="0 0 43 37"><path d="M0 18.5h39M23 2l16.5 16.5L23 35"/></svg></button>
+            <div class="dots" id="dots"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="down pr-go" id="pr-go"><span class="txt"></span><svg viewBox="0 0 16 62"><path d="M8 0v60M1 53l7 7 7-7"/></svg></button>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="p-about" role="dialog" aria-label="About" inert>
+  <div class="container-fluid">
+    <a href="#/" class="x" aria-label="close"></a>
+    <div class="row">
+      <div class="col-md-4">
+        <h2 class="array title top">About</h2>
+        <div class="ab"><span class="txt o">.01</span><p class="body">hi,<br>I’m Davide Sebastianelli,<br>class of 2006 from the Adriatic coast of Italy, Pesaro.</p></div>
+        <hr class="ab-hr">
+        <div class="ab"><span class="txt o">.02</span><p class="body">I’m currently studying design at the University of the Republic of San Marino.<br>I’m learning, creating and developing about photography, publishing, graphics and product design.</p></div>
+      </div>
+      <div class="col-md-8">
+        <div class="strip" id="me"><div class="track">
+          <img src="links/about/about-1.jpg" alt="Davide, portrait"><img src="links/about/about-2.jpg" alt="Davide printing in the lab"><img src="links/about/about-3.jpg" alt="Davide outdoors"><img src="links/about/about-4.jpg" alt="Davide with friends">
+        </div><div class="dots white"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="p-contact" role="dialog" aria-label="Contact" inert>
+  <div class="container-fluid">
+    <a href="#/" class="x" aria-label="close"></a>
+    <div class="row top">
+      <div class="col-md-4"><h2 class="array title">Contact</h2></div>
+      <div class="col-md-7">
+        <p class="body lead">If you have any questions, need any general information or just to say hello,<br>complete this form to contact me</p>
+        <form id="form" class="txt">
+          <label><span>name*→</span><input name="name" autocomplete="given-name" required></label>
+          <label><span>last name*→</span><input name="last" autocomplete="family-name" required></label>
+          <label><span>company→</span><input name="company" autocomplete="organization"></label>
+          <label><span>email*→</span><input name="email" type="email" autocomplete="email" required></label>
+          <label><span>message*→</span><textarea name="message" rows="3" required></textarea></label>
+          <button type="submit">send →</button>
+        </form>
+        <p class="txt c-links"><a href="https://www.instagram.com/dawidedesign/" target="_blank" rel="noopener">insta ←</a><a href="https://www.linkedin.com/in/davide-sebastianelli-0784513b6" target="_blank" rel="noopener">linkedin ←</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRIVACY POLICY -->
+<div class="page legal" id="p-privacy" role="dialog" aria-label="Privacy policy" inert>
+  <div class="container-fluid">
+    <a href="#/" class="x" aria-label="close"></a>
+    <div class="row top">
+      <div class="col-md-4"><h2 class="array title">Privacy policy</h2></div>
+      <div class="col-md-8">
+        <div class="body legal-text" tabindex="0">
+          <p>This page explains what happens to your personal data when you visit this website or write to me, as required by art. 13 of the EU General Data Protection Regulation (GDPR, 2016/679).</p>
+          <h3><span>.01</span>who is responsible</h3>
+          <p>The data controller is Davide Sebastianelli, Pesaro, Italy. For anything about your data, write to <a href="mailto:davidesebastianelli14@gmail.com">davidesebastianelli14@gmail.com</a>.</p>
+          <h3><span>.02</span>what data I collect</h3>
+          <p>If you write to me: your name, last name, email, company (optional) and whatever you put in the message. The contact form does not save anything on this website: it opens your own email app with the message ready, and nothing is sent until you press send.<br>If you just visit: the company that hosts the website may automatically record technical data, such as IP address, browser, date and time of the visit.<br>I do not use analytics, advertising or profiling.</p>
+          <h3><span>.03</span>why I use it</h3>
+          <p>To answer you and, if we start a project, to work on it (art. 6.1.b GDPR, steps taken at your request, and art. 6.1.f, my legitimate interest in replying). Technical data is only used to keep the website working and secure (art. 6.1.f). You are free not to give me your data, but without an email address I cannot reply.</p>
+          <h3><span>.04</span>who can see it</h3>
+          <p>Only me and the services I need to work: my email provider (Google) and the website host. I never sell or publish your data. Some of these services may process data outside the European Union, with the safeguards required by the GDPR.</p>
+          <h3><span>.05</span>how long I keep it</h3>
+          <p>Messages are kept for as long as needed to answer you and for up to 12 months after our last contact, unless we work together or the law requires more time. Technical data is kept by the host for the time set in its own policy.</p>
+          <h3><span>.06</span>your rights</h3>
+          <p>You can ask me at any time to see, correct, delete or receive a copy of your data, to limit its use or to object to it (articles 15-22 GDPR). Just send me an email: I will answer within one month. You can also file a complaint with the Italian data protection authority, <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>.</p>
+          <h3><span>.07</span>links and changes</h3>
+          <p>Instagram and LinkedIn are external websites with their own privacy policies. No automated decisions are made with your data. If something changes, I will update this page. See also the <a href="#cookies">cookie policy</a>.<br>Last update: 25 December 2026.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COOKIE POLICY -->
+<div class="page legal" id="p-cookies" role="dialog" aria-label="Cookie policy" inert>
+  <div class="container-fluid">
+    <a href="#/" class="x" aria-label="close"></a>
+    <div class="row top">
+      <div class="col-md-4"><h2 class="array title">Cookie policy</h2></div>
+      <div class="col-md-8">
+        <div class="body legal-text" tabindex="0">
+          <p>This page explains how this website uses cookies. The short version: it does not.</p>
+          <h3><span>.01</span>what cookies are</h3>
+          <p>Cookies are small text files that a website can save on your device, for example to remember your choices or to follow what you do online. Similar tools, such as the browser's local storage, work in the same way.</p>
+          <h3><span>.02</span>cookies on this website</h3>
+          <p>This website does not save any cookies on your device: no technical, analytics, advertising or profiling cookies, and no similar tools. This is why you do not see a cookie banner: there is nothing to accept or refuse.</p>
+          <h3><span>.03</span>external websites</h3>
+          <p>The links to Instagram and LinkedIn are simple links: those websites receive no data until you click. Once you open them, they may use their own cookies, following their own policies.</p>
+          <h3><span>.04</span>how to manage cookies</h3>
+          <p>You can see, block or delete the cookies saved by any website in the privacy settings of your browser (Chrome, Safari, Firefox, Edge). Blocking them does not change anything on this website.</p>
+          <h3><span>.05</span>changes and contact</h3>
+          <p>If one day I add tools that use cookies, I will update this page and, when needed, ask for your consent first. For any question write to <a href="mailto:davidesebastianelli14@gmail.com">davidesebastianelli14@gmail.com</a>. See also the <a href="#privacy">privacy policy</a>.<br>Last update: 25 December 2026.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAP -->
+<div class="page" id="p-map" role="dialog" aria-label="Where to find me" inert>
+  <canvas id="m-canvas" role="img" aria-label="map: Italy, then Pesaro, then the whole Earth"></canvas>
+  <div id="m-pin" aria-hidden="true"><i></i><span>PESARO, IT</span></div>
+  <div class="container-fluid"><a href="#/" class="x" aria-label="close"></a><h2 class="array title top" id="m-title"></h2></div>
+  <button class="down" id="m-down" aria-label="next map"><svg viewBox="0 0 16 62"><path d="M8 0v60M1 53l7 7 7-7"/></svg></button>
+  <a id="m-osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+</div>
+
+<script src="js/map-data.js"></script>
+<script src="js/book.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
