@@ -202,9 +202,11 @@ function openProject(p) {
   box.replaceChildren(slideEl(p.slides[0], p));
   dots.innerHTML = p.slides.length > 1 ? p.slides.map((_, i) => `<button aria-label="${i + 1}"></button>`).join('') : '';
   $$('button', dots).forEach((b, i) => b.addEventListener('click', () => slideTo(i)));
-  const nx = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
-  $('#pr-next').href = '#project/' + nx.id;
-  $('#pr-next').setAttribute('aria-label', 'next project: ' + nx.name);
+  [['prev', -1, 'previous'], ['next', 1, 'next']].forEach(([id, d, label]) => {
+    const q = PROJECTS[mod(PROJECTS.indexOf(p) + d, PROJECTS.length)], a = $('#pr-' + id);
+    a.href = '#project/' + q.id;
+    a.setAttribute('aria-label', label + ' project: ' + q.name);
+  });
   marks();
 }
 /* l'immagine si rimpicciolisce verso l'angolo in basso a sinistra, poi entra la nuova */
