@@ -53,7 +53,7 @@ hr{border:0;border-top:1px solid #000}
 #bar{position:fixed;left:0;right:0;bottom:3.9rem;z-index:49;font-size:3rem;line-height:4rem;pointer-events:none;transition:opacity .3s,visibility .3s}
 #bar .container-fluid,.foot-bar{display:flex;justify-content:space-between}
 #bar a,#bar span{pointer-events:auto}
-.coords,.clock{color:rgba(0,0,0,.2);transition:color .2s;cursor:default}
+.coords,.clock{color:#8f8f8f;transition:color .2s;cursor:default}
 .coords{cursor:pointer}
 .coords:hover,.clock:hover,[data-theme=map] .coords{color:var(--o)}
 [data-theme=end] #bar{opacity:0;visibility:hidden}
@@ -115,7 +115,8 @@ hr{border:0;border-top:1px solid #000}
 #footer .big{position:absolute;left:var(--margin);top:14.5rem;font-size:16.2rem;line-height:1.02;color:var(--o);opacity:.28;white-space:nowrap}
 #footer .container-fluid{position:relative}
 .foot-bar{padding-top:14.1rem;font-size:3rem;line-height:4rem}
-.foot-bar .coords:not(:hover),.foot-bar .clock:not(:hover){color:rgba(255,255,255,.2)}
+.foot-bar .coords,.foot-bar .clock{color:#666}
+.foot-bar .coords:hover,.foot-bar .clock:hover{color:var(--o)}
 #footer .row{margin-top:4rem}
 
 /* pagine che si aprono */
