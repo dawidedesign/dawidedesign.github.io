@@ -134,8 +134,25 @@ hr{border:0;border-top:1px solid #000}
 .pr-text{flex:0 0 auto;width:calc(300%/11);height:64rem;display:flex;flex-direction:column}
 .pr-media{position:relative;flex:0 0 auto;width:calc(800%/11)}
 .pr-text .body{line-height:1.6}
-#pr-next{margin-top:auto;font-size:3rem;line-height:4rem;color:var(--o);white-space:nowrap;width:max-content;transition:transform .25s}
-#pr-next:hover{transform:translateX(.8rem)}
+/* progetto precedente / successivo: frecce nere; al passaggio la freccia diventa arancione
+   e la scritta prende il posto dell'altra freccia */
+.pr-text{position:relative}
+.pr-nav{display:flex;gap:5.7rem;margin-top:auto;font-size:3rem;line-height:4rem;white-space:nowrap;pointer-events:none}
+.pr-nav a{position:relative;width:6rem;height:4rem;pointer-events:auto}
+.pr-nav a::before{content:'';position:absolute;inset:-1rem -2rem}
+.pr-nav svg{position:absolute;left:0;top:1.2rem;width:6rem;height:1.6rem;overflow:visible;fill:none;stroke:currentColor;stroke-width:2}
+.pr-nav path+path{stroke-linecap:round;stroke-linejoin:round}
+.pr-nav span{position:absolute;top:-.15rem;color:var(--o);opacity:0;pointer-events:none}
+.pr-nav .prev span{left:9.8rem}
+.pr-nav .next span{right:auto;left:-10.8rem}
+.pr-nav:not(:hover) a:focus-visible{color:var(--o)}
+.pr-nav:not(:hover) a:focus-visible span{opacity:1}
+.pr-nav:not(:hover):has(a:focus-visible) a:not(:focus-visible) svg{opacity:0}
+@media (hover:hover){
+  .pr-nav a:hover{color:var(--o)}
+  .pr-nav a:hover span{opacity:1}
+  .pr-nav:hover a:not(:hover) svg{opacity:0}
+}
 .pr.swap{animation:swap .55s var(--ease)}
 @keyframes swap{from{opacity:0;transform:translateX(12rem)}}
 .box{position:relative;overflow:hidden;aspect-ratio:900/640;max-height:64rem;max-width:90rem;background:#f1f1f1}
@@ -265,7 +282,7 @@ form button:hover{color:var(--o)}
   .x{left:calc(var(--margin) - .06rem);top:15.3rem}
   .pr-main h2{margin-top:11.93rem;height:11.97rem}
   #pr-n{font-size:3rem;line-height:4rem}
-  #pr-next{position:relative;left:-.3rem;top:.84rem}
+  .pr-nav{position:absolute;left:2.7rem;top:61rem;margin:0}
   #pr-gal>.arr.prev{left:0}
   #pr-gal>.arr.next{left:calc(min(100%,90rem) - 4.3rem)}
   #dots{margin:2rem 0 0}
@@ -333,7 +350,7 @@ form button:hover{color:var(--o)}
   .ab{margin-left:0}.ab-hr{margin-left:0}
   [data-theme=page] #bar{bottom:0;padding:1.6rem 0 3.9rem;background:#fff}
   .legal-text{height:auto;overflow:visible;padding-right:0}
-  .pr-text #pr-next{margin-top:0}
+  .pr-nav{margin:1rem 0 0}
   .lead{line-height:1.4;margin-bottom:3rem}
   #p-contact .top{margin-top:16rem}
   #m-osm{font-size:1.8rem}
