@@ -8,7 +8,7 @@ const seq = (dir, name, n) => Array.from({ length: n }, (_, i) => `links/${dir}/
 
 /* =========================================================
    PROGETTI: per aggiungerne uno basta un nuovo blocco qui.
-   slides: 'foto.jpg' | { video, poster } | { img, contain, bg }
+   slides: 'foto.jpg' | { video, poster, mobile (facoltativo: versione leggera per telefono) } | { img, contain, bg }
    book (facoltativo): libretto sfogliabile, si vede prima delle foto
    ========================================================= */
 const PROJECTS = [
@@ -24,7 +24,7 @@ const PROJECTS = [
     slides: seq('osservare-il-calore', 'calore', 4).map(s => s + '.jpg') },
   { id: 'dance-in-the-desert', name: 'dance in the desert', cover: 'links/covers/dance-in-the-desert.png',
     desc: '“DANCE IN THE DESERT” is a series of visual designs for an event by Tipsy Souls Records. I got inspired by their latest video and decided to make people dance in desert.',
-    slides: seq('tipsy-souls', 'tipsy', 4).map(s => ({ video: s + '.mp4', poster: s + '.jpg' })) },
+    slides: seq('tipsy-souls', 'tipsy', 4).map(s => ({ video: s + '.mp4', mobile: s + '-mobile.mp4', poster: s + '.jpg' })) },
   { id: 'brunetti-flyer', name: 'brunetti flyer', cover: 'links/covers/brunetti.jpg',
     desc: '“BRUNETTI FLYER” is the newest product catalog for a local company that produces high-end chairs.',
     slides: seq('brunetti', 'brunetti', 4).map(s => s + '.jpg') },
@@ -134,9 +134,13 @@ function slideEl(s, p) {
   if (!s) { const d = document.createElement('div'); d.innerHTML = ph(p); return d; }
   if (s.video) {
     const v = document.createElement('video');
-    v.src = s.video; v.poster = s.poster; v.playsInline = true; v.preload = 'metadata';
+    v.poster = s.poster; v.playsInline = true; v.preload = 'metadata';
     if (s.film) { v.controls = true; v.className = 'contain'; v.style.background = '#000'; }
-    else { v.muted = true; v.loop = true; if (!calm) v.autoplay = true; else v.controls = true; }
+    else {
+      v.muted = v.defaultMuted = true; v.loop = true; // muto prima di src: senza, il telefono non lo fa partire
+      if (calm) v.controls = true; else { v.autoplay = true; v.preload = 'auto'; v.addEventListener('canplay', playNow); }
+    }
+    v.src = small.matches && s.mobile || s.video;
     return v;
   }
   const im = document.createElement('img');
@@ -144,6 +148,13 @@ function slideEl(s, p) {
   if (s.contain) { im.className = 'contain'; im.style.background = s.bg; }
   return im;
 }
+/* se il telefono blocca l'avvio (risparmio energetico, pagina in secondo piano) riprova al primo tocco */
+function playNow() {
+  const v = box.lastElementChild;
+  if (!calm && page === 'project' && v && v.loop && v.paused) v.play().catch(() => {});
+}
+['touchend', 'click', 'pageshow'].forEach(t => addEventListener(t, playNow, { passive: true }));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) playNow(); });
 function marks() {
   const n = cur.slides.length;
   $$('button', dots).forEach((d, k) => d.classList.toggle('on', k === si));
